@@ -287,7 +287,7 @@ export default function MessageBubble({ message, isStreaming, fontSize, onEdit, 
         <div className="shrink-0 mt-1">
           <div className="w-8 h-8 rounded-full overflow-hidden">
             <img
-              src="https://discord-companion-bot.kaistryder-ai.workers.dev/avatars/eba1140f-dbec-4573-acfe-d35540c04140"
+              src={import.meta.env.VITE_USER_AVATAR_URL || ''}
               alt="Mai"
               className="w-full h-full object-cover"
               onError={(e) => {

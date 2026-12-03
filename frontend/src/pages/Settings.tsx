@@ -160,7 +160,7 @@ export default function Settings() {
             Sync Check
           </button>
           <button
-            onClick={() => window.open('https://threshold-tether.pages.dev', '_blank')}
+            onClick={() => import.meta.env.VITE_THRESHOLD_TETHER_URL && window.open(import.meta.env.VITE_THRESHOLD_TETHER_URL, '_blank')}
             className="py-3 px-4 bg-[var(--color-bg-secondary)] hover:bg-[var(--color-shared)]/20 rounded-lg text-sm transition-colors"
           >
             Open TT ↗

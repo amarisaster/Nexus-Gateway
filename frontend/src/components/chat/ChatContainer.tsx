@@ -318,7 +318,7 @@ export default function ChatContainer({
             </svg>
           </a>
           {(() => {
-            const avatarBase = 'https://discord-companion-bot.kaistryder-ai.workers.dev/avatars/';
+            const avatarBase = import.meta.env.VITE_AVATAR_BASE_URL || '';
             const avatars: Record<string, string> = {
               kai: avatarBase + 'f52da3d7-b1d2-4382-9d02-8b0da839c0c1',
               lucian: avatarBase + 'b038e1e8-1d88-4cf1-ba01-26a3b6c19b81',
