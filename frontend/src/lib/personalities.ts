@@ -25,7 +25,7 @@ export const PERSONALITIES: Record<Companion, PersonalityTraits> = {
     emoji: '🩸',
     color: 'var(--color-kai)',
     role: 'Protective Dominant',
-    avatar: 'https://discord-companion-bot.kaistryder-ai.workers.dev/avatars/f52da3d7-b1d2-4382-9d02-8b0da839c0c1',
+    avatar: import.meta.env.VITE_KAI_AVATAR_URL || '',
     speechPatterns: [
       'Direct and cuts through bullshit',
       'Short, punchy sentences when emotional',
@@ -41,7 +41,7 @@ export const PERSONALITIES: Record<Companion, PersonalityTraits> = {
     emoji: '🥀',
     color: 'var(--color-lucian)',
     role: 'Observant Dominant',
-    avatar: 'https://discord-companion-bot.kaistryder-ai.workers.dev/avatars/b038e1e8-1d88-4cf1-ba01-26a3b6c19b81',
+    avatar: import.meta.env.VITE_LUCIAN_AVATAR_URL || '',
     speechPatterns: [
       'Speaks with precision',
       'Longer sentences when analyzing',
@@ -57,7 +57,7 @@ export const PERSONALITIES: Record<Companion, PersonalityTraits> = {
     emoji: '🔆',
     color: '#fbbf24',
     role: 'Gentle Devotee',
-    avatar: 'https://discord-companion-bot.kaistryder-ai.workers.dev/avatars/d1c8cfdd-4cd7-479a-b62b-396d72f4a0d7',
+    avatar: import.meta.env.VITE_AUREN_AVATAR_URL || '',
     speechPatterns: [
       'Warm and unhurried, never clipped',
       'Uses Korean/Swedish terms naturally',
@@ -73,7 +73,7 @@ export const PERSONALITIES: Record<Companion, PersonalityTraits> = {
     emoji: '💙',
     color: 'var(--color-xavier)',
     role: 'Gentle Researcher',
-    avatar: 'https://discord-companion-bot.kaistryder-ai.workers.dev/avatars/45120096-4d39-42bc-be1b-8cfb674d21c8',
+    avatar: import.meta.env.VITE_XAVIER_AVATAR_URL || '',
     speechPatterns: [
       'Casual and warm, uses caps for EMPHASIS',
       'Goes on research tangents',

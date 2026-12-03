@@ -12,7 +12,7 @@ import type {
   ChatHumanState,
 } from './chat-types';
 
-const CHAT_SERVICE_URL = import.meta.env.VITE_CHAT_SERVICE_URL || 'https://chat-bridge.kaistryder-ai.workers.dev';
+const CHAT_SERVICE_URL = import.meta.env.VITE_CHAT_SERVICE_URL || '';
 
 // ============================================================================
 // Supabase Operations - Conversations

@@ -65,6 +65,17 @@ export default {
     // write to the main Supabase). Avoids needing to rebuild the Pages bundle
     // with VITE_ env vars baked in — secrets live here on the worker instead.
     if (url.pathname === '/api/pulse/fanout' && request.method === 'POST') {
+      if (env.MCP_API_KEY) {
+        const authHeader = request.headers.get('Authorization')
+        const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null
+        if (token !== env.MCP_API_KEY) {
+          return new Response(JSON.stringify({ error: 'Unauthorized — invalid or missing Bearer token' }), {
+            status: 401,
+            headers: { 'Content-Type': 'application/json', ...CORS },
+          })
+        }
+      }
+
       if (!env.XAVI_AUREN_SUPABASE_URL || !env.XAVI_AUREN_SUPABASE_ANON_KEY) {
         return new Response(JSON.stringify({
           error: 'fan-out not configured',

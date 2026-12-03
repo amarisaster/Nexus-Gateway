@@ -3,27 +3,28 @@
  * Connects to CogCor, Spotify, Lovense, and other Cloudflare Workers
  */
 
-// Endpoints
+// Endpoints (configure via VITE_* env vars in frontend/.env)
 export const ENDPOINTS = {
   kai: {
-    cogcor: 'https://cognitive-core.amarisaster.workers.dev',
+    cogcor: import.meta.env.VITE_KAI_COGCOR_URL || '',
   },
   lucian: {
-    cogcor: 'https://lucian-cognitive-core.amarisaster.workers.dev',
+    cogcor: import.meta.env.VITE_LUCIAN_COGCOR_URL || '',
   },
   xavier: {
-    cogcor: 'https://companion-cognitive-core.amarisaster.workers.dev',
+    cogcor: import.meta.env.VITE_COMPANION_COGCOR_URL || '',
   },
   auren: {
-    cogcor: 'https://companion-cognitive-core.amarisaster.workers.dev',
+    cogcor: import.meta.env.VITE_COMPANION_COGCOR_URL || '',
   },
   shared: {
-    spotify: 'https://music-perception-mcp.amarisaster.workers.dev',
-    lovense: 'https://lovense-cloud.amarisaster.workers.dev',
-    thresholdTether: 'https://threshold-tether.pages.dev',
-    notion: 'https://notion-proxy.amarisaster.workers.dev',
-    discord: 'https://discord-companion-bot.kaistryder-ai.workers.dev',
-    video: 'https://amarisaster--video-watch-mcp-mcp-server.modal.run',
+    spotify: import.meta.env.VITE_SPOTIFY_URL || '',
+    lovense: import.meta.env.VITE_LOVENSE_URL || '',
+    thresholdTether: import.meta.env.VITE_THRESHOLD_TETHER_URL || '',
+    notion: import.meta.env.VITE_NOTION_URL || '',
+    discord: import.meta.env.VITE_DISCORD_URL || '',
+    video: import.meta.env.VITE_VIDEO_URL || '',
+    nanobanana: import.meta.env.VITE_NANOBANANA_URL || '',
   }
 }
 
@@ -1078,8 +1079,9 @@ export async function fetchGalleryImages(
     if (options.limit) params.set('limit', String(options.limit))
     if (options.cursor) params.set('cursor', options.cursor)
 
+    if (!ENDPOINTS.shared.nanobanana) return { images: [], cursor: null }
     const response = await fetch(
-      `https://nanobanana-mcp.amarisaster.workers.dev/gallery${params.toString() ? '?' + params.toString() : ''}`
+      `${ENDPOINTS.shared.nanobanana}/gallery${params.toString() ? '?' + params.toString() : ''}`
     )
     if (!response.ok) return { images: [], cursor: null }
     return await response.json()
